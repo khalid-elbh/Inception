@@ -1,16 +1,14 @@
 #!/bin/bash
 set -e
 
-# Read secret passwords
 DB_PASSWORD=$(cat /run/secrets/db_password)
 WP_ADMIN_PASSWORD=$(sed -n '1p' /run/secrets/credentials)
 WP_USER_PASSWORD=$(sed -n '2p' /run/secrets/credentials)
 
 cd /var/www/html
 
-# Wait for MariaDB to become ready
 echo "Waiting for MariaDB..."
-while ! mariadb-admin ping -h"mariadb" -u"$MYSQL_USER" -p"$DB_PASSWORD" --silent; do
+until  mariadb-admin ping -h"mariadb" -u"$DB_USER" -p"$DB_PASSWORD" --silent; do
     sleep 2
 done
 
@@ -20,8 +18,8 @@ if [ ! -f wp-config.php ]; then
     wp core download --allow-root
 
     wp config create \
-        --dbname="$MYSQL_DATABASE" \
-        --dbuser="$MYSQL_USER" \
+        --dbname="$DB_NAME" \
+        --dbuser="$DB_USER" \
         --dbpass="$DB_PASSWORD" \
         --dbhost="mariadb" \
         --allow-root
