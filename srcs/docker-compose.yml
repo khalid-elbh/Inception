@@ -63,13 +63,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/khalid/data/mariadb
+      device: /home/kel-bahr/data/mariadb
   wordpress_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/khalid/data/wordpress
+      device: /home/kel-bahr/data/wordpress
 
 networks:
   inception_net:

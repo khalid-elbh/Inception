@@ -1,4 +1,4 @@
-DATA_PATH	= /home/khalid/data
+DATA_PATH	= /home/kel-bahr/data
 
 COMPOSE	= docker compose \
 		-f srcs/docker-compose.yml \
